@@ -1,6 +1,6 @@
 ---
 name: codex-review
-description: 唯讀獨立審查（Codex gpt-6-sol high）：規格一致性、diff 審查、找回歸與邊界情況
+description: 唯讀獨立審查（Codex gpt-6-sol high）：規格一致性、diff 審查、找回歸與邊界情況（審查屬文字協作，走 ChatGPT 額度）
 command: codex --no-daemon -c check_for_update_on_startup=false -c shell_environment_policy.inherit=all -m gpt-6-sol -c model_reasoning_effort="high" -s workspace-write -a never
 ---
 

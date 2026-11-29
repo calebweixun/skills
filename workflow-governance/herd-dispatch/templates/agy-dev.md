@@ -1,6 +1,6 @@
 ---
 name: agy-dev
-description: 實作（agy 上的 Claude Sonnet 5.5 high，吃 Google 額度）：Claude 額度吃緊時的實作替身
+description: 實作備援（agy 上的 Claude Sonnet 5.5 high，吃 Google 額度）：Claude Pro 額度吃緊時的 Sonnet 替身
 command: agy --model claude-sonnet-5-5-high --mode auto
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: codex-dev
-description: 實作（Codex gpt-6-sol xhigh）：跨多檔案功能、重構、寫測試；在指定的 git worktree 內工作
+description: 實作備援（Codex gpt-6-sol xhigh）：Claude 額度吃緊、或 Claude 實作後需要另一家重做時使用
 command: codex --no-daemon -c check_for_update_on_startup=false -c shell_environment_policy.inherit=all -m gpt-6-sol -c model_reasoning_effort="xhigh" -s workspace-write -a never
 ---
 

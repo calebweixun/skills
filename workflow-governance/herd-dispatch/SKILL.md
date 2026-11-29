@@ -1,6 +1,6 @@
 ---
 name: herd-dispatch
-description: 透過 Herdr（hc）把開發工作分派給 Codex（ChatGPT）、agy（Google Antigravity）與 Claude，依各家 $20 訂閱的剩餘額度平均分攤、優先用掉快到期的 Codex reset 券，並用共用範本確保各家產出品質一致。當要委派子任務、跨模型審查、平行實作、大量讀檔盤點，或使用者提到 herdr、hc、codex、agy、gemini、分散額度、省 token、用量上限時使用。
+description: 透過 Herdr（hc）把開發工作分派給 Codex（ChatGPT）、agy（Google Antigravity）與 Claude Code，依任務類型路由（長上下文→Gemini Neon、規格與審查→gpt-6-sol、看圖→terra、精準實作→Claude Sonnet、雜務→Hydrogen／luna／Haiku），並避免任何一家撞到 5 小時上限。當要委派子任務、跨模型審查、平行實作、大量讀檔盤點，或使用者提到 herdr、hc、codex、agy、gemini、分散額度、省 token、用量上限時使用。
 ---
 
 # herd-dispatch：多家模型分工
@@ -19,27 +19,38 @@ agy models </dev/null | head                              # 最新 agy 模型
 - 模型一律用各家**最新**版本。範本寫死的型號若已不在清單上，先改範本（`~/.agents/skills/herd-dispatch/templates/`）再派工，不要沿用舊型號。
 - 使用者說的型號在清單上找不到時，用清單上最新的同系列，並告訴使用者實際用了哪個。
 
-## 1. 派工矩陣
+## 1. 路由規則（三套 $20 訂閱：ChatGPT Plus、Claude Pro、Google AI Pro）
 
-| 任務 | 首選 | 範本 | 理由 |
-|---|---|---|---|
-| 規格／計畫一致性分析、PR 與 diff 審查 | Codex | `codex-review` | 跨模型審查，補 Claude 盲點 |
-| 跨多檔案實作、重構、補測試 | Codex | `codex-dev` | 產出大量 token，轉到 ChatGPT 額度 |
-| 兩輪仍修不好的 bug | Codex | `codex-hard` | 最高推理強度，避免 Claude 反覆試錯 |
-| 掃整個目錄、長 log、跨文件盤點 | agy Gemini | `agy-scan` | 長上下文，不塞爆 Claude |
-| Claude 額度吃緊但需要 Claude 風格實作 | agy Claude Sonnet | `agy-dev` | 走 Google 額度 |
-| 拆任務、架構決策、最終整合、與使用者對話 | Claude（你） | — | 協調者不下場寫大量程式 |
+目標：產出品質最大化，同時**不讓任何一家撞到 5 小時上限**。由上往下比對，第一個符合的就用：
 
-## 2. 額度分配規則（由上往下判斷）
+| # | 觸發條件 | 首選（額度） | 範本 | 理由 |
+|---|---|---|---|---|
+| 1 | 要讀 5 個以上檔案、超長 error log、整份技術文件、全局架構梳理 | Gemini 4 Neon（Google） | `agy-scan` | 長上下文不塞 Claude，保護 Claude Pro 5 小時額度 |
+| 2a | 寫 PRD／規格、拆實作步驟、日常技術問答 | gpt-6-sol（ChatGPT） | `codex-plan` | 文字協作 |
+| 2b | PR／diff 審查、規格一致性分析 | gpt-6-sol（ChatGPT） | `codex-review` | 文字協作＋跨模型審查 |
+| 2c | 分析 UI 截圖、設計稿轉前端、解讀架構圖 | gpt-5.6-terra（ChatGPT） | `codex-vision` | 看圖 |
+| 3 | 已有明確目標與規格的程式碼編寫、重構、跑單元測試 | Claude Sonnet 5.5（Claude） | `claude-dev` | 精準改檔 |
+| 4 | commit 訊息、JSON／Markdown 轉換、簡單翻譯、語法檢查、背景檢索、簡單摘要 | 輪替 Gemini 4 Hydrogen／gpt-6-luna／Claude Haiku 5.5 | `agy-quick`／`codex-quick`／`claude-quick` | 哪一家視窗開著就順手用，**絕不為雜務開高階推理模型** |
+| — | 兩輪仍修不好的 bug | gpt-6-astra max（ChatGPT） | `codex-hard` | 最高推理強度 |
+| — | 拆任務、架構決策、驗收、與使用者對話 | 協調者（你） | — | 協調者不下場寫大量程式 |
 
-1. **Codex 有 7 天內到期的 reset 券** → 審查、實作、測試優先給 Codex，用最高階模型與 `high`／`xhigh`。券過期就浪費了。
-2. **Codex 5 小時或每週用量 ≥ 90%**：
-   - 還有 reset 券且工作還很多 → 請使用者在 Codex（`/status` 或 App）使用 reset 券。**不要自己消耗券**。
-   - 沒有券 → 改派 agy。
-3. **agy 回報 quota／rate limit 錯誤** → 改派 Codex，或在這一輪由 Claude 自己做。
-4. **Claude 用量 ≥ 80%（看 `/usage`）** → 實作改用 `codex-dev` 或 `agy-dev`，Claude 只做驗收。
-5. 都還有餘裕 → 輪流分派，讓三家用量的百分比接近。
-6. **同一件工作，實作和審查一定給不同家**（例如 Codex 實作 → agy 或 Claude 審查）。
+**指派給 Claude 的強制省額度規範**：
+- 任務只給「最精簡的必要檔案路徑＋修改規格」，不要叫它自己全專案掃描。需要背景資料時，先用 `agy-scan` 或 `agy-quick` 整理成摘要，再把摘要和路徑交給 `claude-dev`。
+- 背景檢索、簡單摘要一律走 `claude-quick`（Haiku）或 `agy-quick`（Hydrogen），不要用 Sonnet。
+
+**型號對照**：範本寫的是目前清單上的實際型號。使用者口中的 `gpt-6.2-sol` 對應清單的 `gpt-6-sol`、`gpt-6.1-terra` 對應 `gpt-5.6-terra`（清單上唯一的 terra）；清單更新後改範本即可。
+
+## 2. 額度保護（覆蓋第 1 節的首選）
+
+1. **首選那家 5 小時用量 ≥ 80%** → 改派下一家：
+   - 實作：`claude-dev` → `agy-dev`（Sonnet，走 Google）→ `codex-dev`。
+   - 規劃／審查：`codex-plan`／`codex-review` → `agy-scan`（改成審查任務）→ Claude 子代理。
+   - 長上下文：`agy-scan` → `codex-plan`（只讀）；**不要退回 Claude**。
+2. **Codex 用量 ≥ 90%**：還有 reset 券且工作還很多 → 請使用者自己使用 reset 券，**不要替使用者消耗**；否則照上一條改派。
+3. **Codex reset 券 7 天內到期** → 審查與規劃優先給 Codex，避免券過期浪費。
+4. **agy 回報 quota／rate limit** → 長上下文改派 `codex-plan`，雜務改派 `codex-quick`／`claude-quick`。
+5. **同一件工作，實作和審查一定給不同家**（例如 `claude-dev` 實作 → `codex-review` 審查；`codex-dev` 實作 → `agy-scan` 或 Claude 審查）。
+6. 平行派多件時，先看三家 5 小時用量，把大任務分到不同家，不要同時塞給同一家（同帳號的其他 session 也共用額度）。
 
 ## 3. 怎麼派
 
