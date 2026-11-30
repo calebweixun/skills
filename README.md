@@ -13,7 +13,7 @@ _skills/
 ├── skills.manifest.json   # 唯一清單正本：分類、平台相容性、Profile 群組與第三方上游來源
 ├── workflow-governance/   # 代理治理、需求發想、壓力測試訪談與多模型派工 (7)
 ├── architecture-quality/  # 領域建模、知識圖譜、極簡審查、系統化除錯與資安稽核 (8)
-├── frontend-ui/           # 前端視覺品味、UI/UX 設計系統、React 最佳實踐與網站健檢 (10)
+├── frontend-ui/           # 前端視覺品味、UI/UX 設計系統、React 最佳實踐與網站健檢 (12)
 ├── content-reporting/     # 去 AI 罐頭味 (Anti-Slop)、技術寫作與互動式視覺化報告 (9)
 ├── automation-domain/     # Windows/WSL 部署維運、無頭瀏覽器自動化、本地模型與課程專案 (9)
 └── scripts/               # 跨 OS (macOS/Windows/Linux) 統一管理工具 (manage.py + 殼層入口)
@@ -64,6 +64,8 @@ _skills/
 | [react-dev](frontend-ui/react-dev/) | React 18–19 搭配 TypeScript 的型別安全元件、泛型設計、事件型別與路由整合規範。 | 第三方：[softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) |
 | [web-artifacts-builder](frontend-ui/web-artifacts-builder/) | 以 React + Tailwind CSS + `shadcn/ui` 建構複雜互動前端並打包為單一獨立 HTML 成品。 | 第三方：[anthropics/skills](https://github.com/anthropics/skills) |
 | [audit-website](frontend-ui/audit-website/) | 搭配 `squirrel` CLI 對網站執行 230+ 條 SEO、效能、安全性、壞連結與結構健檢。 | 第三方：[squirrelscan/skills](https://github.com/squirrelscan/skills) |
+| [modern-web-guidance](frontend-ui/modern-web-guidance/) | Google Chrome 官方現代 Web 開發最佳實務：涵蓋 HTML/CSS/DOM/JS、無障礙、CWV 效能、安全性、Built-in AI 與 WebMCP 等指南檢索與舊模式掃描。 | 第三方：[GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)（Apache-2.0） |
+| [chrome-extensions](frontend-ui/chrome-extensions/) | Google Chrome 官方 Manifest V3 瀏覽器擴充功能開發指南（Side Panel、CSP Sandbox、Service Worker、DNR）與 Chrome Web Store 上架規範。 | 第三方：[GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)（Apache-2.0） |
 
 ---
 

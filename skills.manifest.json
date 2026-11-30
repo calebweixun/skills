@@ -37,6 +37,8 @@
         "react-dev",
         "web-artifacts-builder",
         "audit-website",
+        "modern-web-guidance",
+        "chrome-extensions",
         "antislop",
         "antislop-ui",
         "antislop-human",
@@ -305,6 +307,26 @@
       "upstream": {
         "repo": "https://github.com/squirrelscan/skills",
         "path": "audit-website"
+      }
+    },
+    "modern-web-guidance": {
+      "category": "frontend-ui",
+      "origin": "third-party",
+      "platforms": ["all"],
+      "upstream": {
+        "repo": "https://github.com/GoogleChrome/modern-web-guidance",
+        "path": "skills/modern-web-guidance",
+        "license": "Apache-2.0"
+      }
+    },
+    "chrome-extensions": {
+      "category": "frontend-ui",
+      "origin": "third-party",
+      "platforms": ["all"],
+      "upstream": {
+        "repo": "https://github.com/GoogleChrome/modern-web-guidance",
+        "path": "skills/chrome-extensions",
+        "license": "Apache-2.0"
       }
     },
     "antislop": {
