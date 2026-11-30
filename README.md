@@ -15,7 +15,7 @@ _skills/
 ├── architecture-quality/  # 領域建模、知識圖譜、極簡審查、系統化除錯與資安稽核 (8)
 ├── frontend-ui/           # 前端視覺品味、UI/UX 設計系統、React 最佳實踐與網站健檢 (10)
 ├── content-reporting/     # 去 AI 罐頭味 (Anti-Slop)、技術寫作與互動式視覺化報告 (9)
-├── automation-domain/     # Windows/WSL 部署維運、無頭瀏覽器自動化、本地模型與課程專案 (8)
+├── automation-domain/     # Windows/WSL 部署維運、無頭瀏覽器自動化、本地模型與課程專案 (9)
 └── scripts/               # 跨 OS (macOS/Windows/Linux) 統一管理工具 (manage.py + 殼層入口)
 ```
 
@@ -89,6 +89,7 @@ _skills/
 |---|---|---|
 | [windows-gh-pr](automation-domain/windows-gh-pr/) | 在 Windows 環境透過已登入的 GitHub CLI（`gh`）建立與更新 PR，處理連線與認證異常。 | 自建 |
 | [windows-wsl-deploy](automation-domain/windows-wsl-deploy/) | 從 Windows 同步並驗證執行於 WSL 的服務：Git 同步、前後端建置、`systemd` 重啟與健康檢查。 | 自建 |
+| [apple-fm](automation-domain/apple-fm/) | 使用 macOS 內建 Apple Foundation Models CLI（`fm`）於端側零費用執行結構化 JSON 擷取、自動標籤、摘要、圖片視覺／OCR 與本機 OpenAI API 服務，含能力邊界與批次腳本。 | 自建 |
 | [lmstudio-agent](automation-domain/lmstudio-agent/) | 直連本機 LM Studio API 執行單次文字任務（改寫、翻譯、摘要），避開大型 Agent 框架提示詞開銷。 | 自建 |
 | [dgpa-suspension](automation-domain/dgpa-suspension/) | 透過 `ego-browser` 自動擷取行政院人事行政總處天然災害停班停課公告與各縣市狀態。 | 自建 |
 | [heptabase-chatgpt-migrate](automation-domain/heptabase-chatgpt-migrate/) | 透過 `ego-browser` 操作已登入的 ChatGPT 網頁版將 Heptabase 白板筆記改寫為 Obsidian wikilink，並以腳本機械化核對連結數。 | 自建 |

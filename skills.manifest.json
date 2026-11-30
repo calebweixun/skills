@@ -58,6 +58,7 @@
       "skills": [
         "windows-gh-pr",
         "windows-wsl-deploy",
+        "apple-fm",
         "lmstudio-agent",
         "dgpa-suspension",
         "heptabase-chatgpt-migrate",
@@ -410,6 +411,11 @@
       "category": "automation-domain",
       "origin": "self",
       "platforms": ["windows"]
+    },
+    "apple-fm": {
+      "category": "automation-domain",
+      "origin": "self",
+      "platforms": ["macos"]
     },
     "lmstudio-agent": {
       "category": "automation-domain",
