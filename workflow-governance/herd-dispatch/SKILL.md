@@ -31,6 +31,7 @@ agy models </dev/null | head                              # 最新 agy 模型
 | 2c | 分析 UI 截圖、設計稿轉前端、解讀架構圖 | gpt-5.6-terra（ChatGPT） | `codex-vision` | 看圖 |
 | 3 | 已有明確目標與規格的程式碼編寫、重構、跑單元測試 | Claude Sonnet 5.5（Claude） | `claude-dev` | 精準改檔 |
 | 4 | commit 訊息、JSON／Markdown 轉換、簡單翻譯、語法檢查、背景檢索、簡單摘要 | 輪替 Gemini 4 Hydrogen／gpt-6-luna／Claude Haiku 5.5 | `agy-quick`／`codex-quick`／`claude-quick` | 哪一家視窗開著就順手用，**絕不為雜務開高階推理模型** |
+| — | 含機密的小任務（程式碼不能送出本機），或三家額度都吃緊時的範圍明確小任務 | Qwen4 35B-A3B（本機 llama.cpp，無額度） | `pi-local-dev` | 不離開本機；較慢、能力較弱，必附測試並由協調者驗收 |
 | — | 兩輪仍修不好的 bug | gpt-6-astra max（ChatGPT） | `codex-hard` | 最高推理強度 |
 | — | 拆任務、架構決策、驗收、與使用者對話 | 協調者（你） | — | 協調者不下場寫大量程式 |
 
