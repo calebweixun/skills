@@ -60,6 +60,7 @@
       "skills": [
         "windows-gh-pr",
         "windows-wsl-deploy",
+        "unraid-ops",
         "apple-fm",
         "lmstudio-agent",
         "dgpa-suspension",
@@ -433,6 +434,11 @@
       "category": "automation-domain",
       "origin": "self",
       "platforms": ["windows"]
+    },
+    "unraid-ops": {
+      "category": "automation-domain",
+      "origin": "self",
+      "platforms": ["linux"]
     },
     "apple-fm": {
       "category": "automation-domain",
